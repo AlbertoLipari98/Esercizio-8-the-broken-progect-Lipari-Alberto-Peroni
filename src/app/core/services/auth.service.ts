@@ -19,7 +19,7 @@ export class AuthService {
     return this.isLoggedIn();
   }
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, ) {}
 
   login(email: string, password: string) {
     return of(true).pipe(

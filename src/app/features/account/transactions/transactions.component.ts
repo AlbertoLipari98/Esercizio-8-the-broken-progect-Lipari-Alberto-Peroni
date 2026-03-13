@@ -301,7 +301,7 @@ export class TransactionsComponent implements OnInit {
       status: 500,
       error: {
         message:
-          'NullReferenceException at AccountController.GetTransactions() in /src/Api/Controllers/AccountController.cs:line 247 — Object reference not set to an instance of an object.',
+          'Qualcosa è andato storto, riprova più tardi',
       },
     };
     // Trigger manuale dell'error interceptor per la demo

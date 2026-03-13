@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { AuthService } from './core/services/auth.service';
 
 @Component({
@@ -65,12 +65,13 @@ import { AuthService } from './core/services/auth.service';
   `],
 })
 export class AppComponent {
-  constructor(private auth: AuthService) {
+  constructor(private auth: AuthService, private route: Router) {
     // Simula login all'avvio per la demo
     this.auth.login('mario.rossi@liparibank.it', 'password123').subscribe();
   }
 
   logout(): void {
     this.auth.logout();
+    this.route.navigateByUrl('/account')
   }
 }

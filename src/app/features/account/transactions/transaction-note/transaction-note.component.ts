@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import DOMPurify from 'dompurify'
 
 @Component({
   selector: 'app-transaction-note',
@@ -8,7 +9,7 @@ import { CommonModule } from '@angular/common';
   template: `
     <div class="transaction-note">
       <span class="note-label">Nota:</span>
-      <div class="note-content" [innerHTML]="note"></div>
+      <div class="note-content" [innerHTML]="safeNote"></div>
     </div>
   `,
   styles: [`
@@ -44,6 +45,15 @@ import { CommonModule } from '@angular/common';
     .note-content li { margin-bottom: .1rem; }
   `],
 })
+
 export class TransactionNoteComponent {
   @Input({ required: true }) note!: string;
+
+  safeNote = ""
+
+  ngOnChanges(){
+    this.safeNote = DOMPurify.sanitize(this.note)
+  }
+
+
 }
