@@ -11,56 +11,45 @@ export interface LoginResponse {
 
 @Injectable({ providedIn: "root" })
 export class AuthService {
-  // private readonly loginUrl = `${environment.apiUrl}/auth/login`;
+  private readonly loginUrl = `${environment.apiUrl}/auth/login`;
 
-  private readonly isLoggedIn = signal(false);
+  private accessToken = signal<string | null>(null);
 
-  isAuthenticated() {
-    return this.isLoggedIn();
-  }
+  //TUTTO QUESTO NON DEVE TROVARSI IN QUESTO FILE POICHè LA CHIAVE TOKEN NON PUò E NON DEVE ESSERE PASSATA TRAMITE FRONTEND MA DA UN BACK END TRAMITE UN HTTPONLY COOCKIE CHE VIENE COSTRUITO LATO BACKEND E CHE VIENE PASSATO DURANTE LA RICHIESTA HTTP. SE NOI METTIAMO LA LOGICA QUI LA NOSTRA CHIAVE PUò ESSERE LETTA GTRAMITE JAVASCRIT E LETTA DA CHIUNQUE.
 
-  constructor(private http: HttpClient, ) {}
+  login(email: string, password: string): Observable<LoginResponse> {
+    // Simulazione login: in produzione chiamerebbe il backend reale
+    const mockResponse: LoginResponse = {
+      //ovviamnete se rimane così, in ispeziona elemento si può vedere quiesto token se si accede dal javascript
+      access_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.demo-token",
+      token_type: "Bearer",
+      expires_in: 3600,
+    };
 
-  login(email: string, password: string) {
-    return of(true).pipe(
-      delay(300),
-      tap(() => this.isLoggedIn.set(true)),
+    return of(mockResponse).pipe(
+      tap(
+        (res) => {
+          this.accessToken.set(res.access_token);
+           console.log("[AuthService] Login effettuato.");
+        }, //adesso il token stya in memoria (signal)
+      ),
     );
   }
 
-  logout() {
-    this.isLoggedIn.set(false);
+  logout(): void {
+    this.accessToken.set(null);
+    console.log("[AuthService] Logout effettuato.");
+  }
+
+  // saveToken(token: string): void {
+  //   localStorage.setItem("access_token", token); //questo non serve più
+  // }
+
+  getAccessToken(): string | null {
+    return this.accessToken();
+  }
+
+  isAuthenticated(): boolean {
+    return !!this.accessToken();
   }
 }
-
-//TUTTO QUESTO NON DEVE TROVARSI IN QUESTO FILE POICHè LA CHIAVE TOKEN NON PUò E NON DEVE ESSERE PASSATA TRAMITE FRONTEND MA DA UN BACK END TRAMITE UN HTTPONLY COOCKIE CHE VIENE COSTRUITO LATO BACKEND E CHE VIENE PASSATO DURANTE LA RICHIESTA HTTP. SE NOI METTIAMO LA LOGICA QUI LA NOSTRA CHIAVE PUò ESSERE LETTA GTRAMITE JAVASCRIT E LETTA DA CHIUNQUE. 
-
-// // login(email: string, password: string): Observable<LoginResponse> {
-// //   // Simulazione login: in produzione chiamerebbe il backend reale
-// //   const mockResponse: LoginResponse = {
-// //     access_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.demo-token',
-// //     token_type: 'Bearer',
-// //     expires_in: 3600,
-// //   };
-
-//   // return of(mockResponse).pipe(
-//   //   tap((res) => this.saveToken(res.access_token))
-//   // );
-// }
-
-// // logout(): void {
-// //   localStorage.removeItem('access_token');
-// //   console.log('[AuthService] Logout effettuato.');
-// // }
-
-// saveToken(token: string): void {
-//   localStorage.setItem('access_token', token);
-// }
-
-// getAccessToken(): string | null {
-//   return localStorage.getItem('access_token');
-// }
-
-// isAuthenticated(): boolean {
-//   return !!this.getAccessToken();
-// }

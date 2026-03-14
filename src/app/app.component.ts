@@ -72,6 +72,6 @@ export class AppComponent {
 
   logout(): void {
     this.auth.logout();
-    this.route.navigateByUrl('/account')
+    
   }
 }
